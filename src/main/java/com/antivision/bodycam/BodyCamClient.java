@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 import java.nio.ByteBuffer;
 import java.security.MessageDigest;
@@ -17,8 +17,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
 public final class BodyCamClient implements ClientModInitializer {
-    private static final ResourceLocation LOGO = ResourceLocation.fromNamespaceAndPath("bodycammod", "textures/axonlogo.png");
-    private static final ResourceLocation BODYCAM_FONT = ResourceLocation.fromNamespaceAndPath("bodycammod", "axon");
+    private static final Identifier LOGO = Identifier.fromNamespaceAndPath("bodycammod", "textures/axonlogo.png");
+    private static final Identifier BODYCAM_FONT = Identifier.fromNamespaceAndPath("bodycammod", "axon");
     private static final DateTimeFormatter DATE_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static final char[] SERIAL_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ".toCharArray();
 
