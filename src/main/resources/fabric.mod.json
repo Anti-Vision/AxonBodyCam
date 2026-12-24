@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "bodycammod",
+  "version": "${version}",
+  "name": "Axon BodyCam Overlay",
+  "description": "A client-side Axon-style body camera HUD with a stable personal device serial.",
+  "authors": ["Anti-Vision", "L4ZZ1"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.antivision.bodycam.BodyCamClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.1"
+  }
+}
