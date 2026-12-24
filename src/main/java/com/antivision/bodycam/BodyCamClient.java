@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
 
@@ -46,7 +47,7 @@ public final class BodyCamClient implements ClientModInitializer {
         String timeLine = timestamp + " " + offset;
         String serialLine = "AXON BODY 4 " + serialFor(minecraft.player.getUUID());
 
-        Style fontStyle = Style.EMPTY.withFont(BODYCAM_FONT);
+        Style fontStyle = Style.EMPTY.withFont(new FontDescription.Resource(BODYCAM_FONT));
         Component timeText = Component.literal(timeLine).setStyle(fontStyle);
         Component serialText = Component.literal(serialLine).setStyle(fontStyle);
         int timeWidth = minecraft.font.width(timeText);
