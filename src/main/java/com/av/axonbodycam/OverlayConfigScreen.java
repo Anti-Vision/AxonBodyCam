@@ -9,15 +9,16 @@ public final class OverlayConfigScreen extends Screen {
     private final Screen parent;
 
     public OverlayConfigScreen(Screen parent) {
-        super(Text.literal("Axon BodyCam Settings"));
+        super(Text.literal("Axon BodyCam Options"));
         this.parent = parent;
     }
 
     @Override
     protected void init() {
         int center = width / 2;
-        int gap = 14;
-        int buttonWidth = Math.min(194, (width - 48 - gap) / 2);
+        int buttonWidth = 154;
+        int buttonHeight = 20;
+        int gap = 10;
         int left = center - buttonWidth - gap / 2;
         int right = center + gap / 2;
         int top = 62;
@@ -25,15 +26,15 @@ public final class OverlayConfigScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(overlayLabel(), button -> {
             OverlayConfig.toggleOverlay();
             button.setMessage(overlayLabel());
-        }).dimensions(left, top, buttonWidth, 25).build());
+        }).dimensions(left, top, buttonWidth, buttonHeight).build());
 
         addDrawableChild(ButtonWidget.builder(cameraModeLabel(), button -> {
             OverlayConfig.toggleCameraMode();
             button.setMessage(cameraModeLabel());
-        }).dimensions(right, top, buttonWidth, 25).build());
+        }).dimensions(right, top, buttonWidth, buttonHeight).build());
 
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), button -> close())
-                .dimensions(center - 110, height - 38, 220, 25).build());
+                .dimensions(center - 77, height - 38, 154, 20).build());
     }
 
     private static Text overlayLabel() {
