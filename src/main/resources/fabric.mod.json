@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "axonbodycam",
+  "version": "${version}",
+  "name": "Axon BodyCam",
+  "description": "A client-side bodycam overlay in the top right.",
+  "authors": ["Anti-Vision, L4ZZ1"],
+  "license": "MIT",
+  "icon": "assets/axonbodycam/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.av.axonbodycam.AxonBodyCamClient"],
+    "modmenu": ["com.av.axonbodycam.ModMenuIntegration"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {"modmenu": "*"}
+}
