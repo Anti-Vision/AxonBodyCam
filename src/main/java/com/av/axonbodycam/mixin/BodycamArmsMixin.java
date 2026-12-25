@@ -1,7 +1,7 @@
 package com.av.axonbodycam.mixin;
 
 import com.av.axonbodycam.OverlayConfig;
-import net.minecraft.client.render.OrderedRenderCommandQueue;
+import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.item.HeldItemRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.client.network.ClientPlayerEntity;
