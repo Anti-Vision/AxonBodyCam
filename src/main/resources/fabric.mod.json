@@ -4,10 +4,7 @@
   "version": "${version}",
   "name": "Axon BodyCam",
   "description": "A client-side bodycam overlay in the top right.",
-  "authors": [
-    "Anti-Vision",
-    "L4ZZ1"
-  ],
+  "authors": ["Anti-Vision", "L4ZZ1"],
   "contact": {
     "homepage": "https://modrinth.com/mod/axonbodycam",
     "issues": "https://github.com/Anti-Vision/AxonBodyCam/issues",
@@ -20,6 +17,7 @@
     "client": ["com.av.axonbodycam.AxonBodyCamClient"],
     "modmenu": ["com.av.axonbodycam.ModMenuIntegration"]
   },
+  "mixins": ["axonbodycam.mixins.json"],
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "~1.21.11",
