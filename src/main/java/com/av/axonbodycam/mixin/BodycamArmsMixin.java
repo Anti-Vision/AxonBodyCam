@@ -20,6 +20,22 @@ public abstract class BodycamArmsMixin {
         throw new AssertionError();
     }
 
+    /*
+     * Reposition every first-person arm call in bodycam mode. This changes
+     * the actual skin-textured player arm render, not a HUD overlay.
+     */
+    @Inject(method = "renderArm", at = @At("HEAD"))
+    private void axonbodycam$positionBodycamArm(MatrixStack matrices,
+                                                 OrderedRenderCommandQueue queue,
+                                                 int light, Arm arm,
+                                                 CallbackInfo ci) {
+        if (!OverlayConfig.isBodycamMode()) return;
+
+        // Move each arm outward and slightly down so both sit beside the view.
+        float side = arm == Arm.RIGHT ? 1.0F : -1.0F;
+        matrices.translate(side * 0.18F, -0.12F, -0.08F);
+    }
+
     @Inject(
             method = "renderItem(FLnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/network/ClientPlayerEntity;I)V",
             at = @At("TAIL")
@@ -29,11 +45,7 @@ public abstract class BodycamArmsMixin {
                                               ClientPlayerEntity player, int light,
                                               CallbackInfo ci) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (!OverlayConfig.isBodycamMode()
-                || player != client.player
-                || !player.getOffHandStack().isEmpty()) {
-            return;
-        }
+        if (!OverlayConfig.isBodycamMode() || player != client.player) return;
 
         Arm offHandArm = player.getMainArm().getOpposite();
         matrices.push();
