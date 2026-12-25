@@ -4,7 +4,7 @@ import com.av.axonbodycam.OverlayConfig;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.item.HeldItemRenderer;
-import net.minecraft.client.render.model.json.ModelTransformationMode;
+import net.minecraft.item.ItemDisplayContext;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.ItemStack;
@@ -24,7 +24,7 @@ public abstract class BodycamArmsMixin {
 
     @Inject(method = "renderItem", at = @At("TAIL"))
     private void axonbodycam$renderSecondArm(LivingEntity entity, ItemStack stack,
-                                              ModelTransformationMode transformationMode,
+                                              ItemDisplayContext transformationMode,
                                               MatrixStack matrices, OrderedRenderCommandQueue queue,
                                               int light, CallbackInfo ci) {
         if (!OverlayConfig.isBodycamMode()
