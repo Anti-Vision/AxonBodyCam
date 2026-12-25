@@ -17,7 +17,6 @@
     "client": ["com.av.axonbodycam.AxonBodyCamClient"],
     "modmenu": ["com.av.axonbodycam.ModMenuIntegration"]
   },
-  "mixins": ["axonbodycam.mixins.json"],
   "depends": {
     "fabricloader": ">=0.18.1",
     "minecraft": "~1.21.11",
