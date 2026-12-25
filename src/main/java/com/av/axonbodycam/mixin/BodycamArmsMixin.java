@@ -1,10 +1,13 @@
 package com.av.axonbodycam.mixin;
 
 import com.av.axonbodycam.OverlayConfig;
-import net.minecraft.client.render.command.OrderedRenderCommandQueue;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.render.OrderedRenderCommandQueue;
 import net.minecraft.client.render.item.HeldItemRenderer;
+import net.minecraft.client.render.model.json.ModelTransformationMode;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.Arm;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -20,16 +23,16 @@ public abstract class BodycamArmsMixin {
     }
 
     @Inject(method = "renderItem", at = @At("TAIL"))
-    private void axonbodycam$renderSecondArm(float tickProgress, MatrixStack matrices,
-                                              OrderedRenderCommandQueue queue,
-                                              ClientPlayerEntity player, int light,
-                                              CallbackInfo ci) {
-        if (!OverlayConfig.isBodycamMode() || player != net.minecraft.client.MinecraftClient.getInstance().player) {
+    private void axonbodycam$renderSecondArm(LivingEntity entity, ItemStack stack,
+                                              ModelTransformationMode transformationMode,
+                                              MatrixStack matrices, OrderedRenderCommandQueue queue,
+                                              int light, CallbackInfo ci) {
+        if (!OverlayConfig.isBodycamMode()
+                || entity != MinecraftClient.getInstance().player
+                || !(entity instanceof net.minecraft.client.network.ClientPlayerEntity player)) {
             return;
         }
 
-        // Vanilla renders the active first-person arm and held item. Render the
-        // opposite skin arm through Minecraft's own arm renderer.
         Arm otherArm = player.getMainArm().getOpposite();
         matrices.push();
         renderArm(matrices, queue, light, otherArm);
