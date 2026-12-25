@@ -1,5 +1,6 @@
 package com.av.axonbodycam;
 
+import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
@@ -15,19 +16,32 @@ public final class OverlayConfigScreen extends Screen {
     @Override
     protected void init() {
         int center = width / 2;
-        int top = height / 2 - 20;
+        int buttonWidth = Math.min(220, (width - 48) / 2);
+        int gap = 12;
+        int left = center - buttonWidth - gap / 2;
+        int right = center + gap / 2;
+        int top = Math.max(90, height / 2 - 35);
 
-        addDrawableChild(ButtonWidget.builder(toggleLabel(), button -> {
+        addDrawableChild(ButtonWidget.builder(overlayLabel(), button -> {
             OverlayConfig.toggleOverlay();
-            button.setMessage(toggleLabel());
-        }).dimensions(center - 100, top, 200, 20).build());
+            button.setMessage(overlayLabel());
+        }).dimensions(left, top, buttonWidth, 24).build());
+
+        addDrawableChild(ButtonWidget.builder(cameraModeLabel(), button -> {
+            OverlayConfig.toggleCameraMode();
+            button.setMessage(cameraModeLabel());
+        }).dimensions(right, top, buttonWidth, 24).build());
 
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), button -> close())
-                .dimensions(center - 100, top + 32, 200, 20).build());
+                .dimensions(center - 110, height - 58, 220, 24).build());
     }
 
-    private static Text toggleLabel() {
+    private static Text overlayLabel() {
         return Text.literal("Overlay: " + (OverlayConfig.isOverlayEnabled() ? "ON" : "OFF"));
+    }
+
+    private static Text cameraModeLabel() {
+        return Text.literal("Camera Mode: " + OverlayConfig.getCameraMode());
     }
 
     @Override
@@ -36,8 +50,12 @@ public final class OverlayConfigScreen extends Screen {
     }
 
     @Override
-    public void render(net.minecraft.client.gui.DrawContext context, int mouseX, int mouseY, float delta) {
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
-        context.drawCenteredTextWithShadow(textRenderer, Text.literal("Axon BodyCam"), width / 2, height / 2 - 55, 0xFFFFFF);
+        context.fill(0, 0, width, 54, 0x66000000);
+        context.fill(0, 53, width, 55, 0xFF202020);
+        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 20, 0xFFFFFF);
+        context.drawCenteredTextWithShadow(textRenderer,
+                Text.literal("Axon BodyCam Settings"), width / 2, 69, 0xAAAAAA);
     }
 }
