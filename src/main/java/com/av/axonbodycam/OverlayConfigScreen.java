@@ -16,24 +16,24 @@ public final class OverlayConfigScreen extends Screen {
     @Override
     protected void init() {
         int center = width / 2;
-        int buttonWidth = Math.min(220, (width - 48) / 2);
-        int gap = 12;
+        int gap = 14;
+        int buttonWidth = Math.min(194, (width - 48 - gap) / 2);
         int left = center - buttonWidth - gap / 2;
         int right = center + gap / 2;
-        int top = Math.max(90, height / 2 - 35);
+        int top = 62;
 
         addDrawableChild(ButtonWidget.builder(overlayLabel(), button -> {
             OverlayConfig.toggleOverlay();
             button.setMessage(overlayLabel());
-        }).dimensions(left, top, buttonWidth, 24).build());
+        }).dimensions(left, top, buttonWidth, 25).build());
 
         addDrawableChild(ButtonWidget.builder(cameraModeLabel(), button -> {
             OverlayConfig.toggleCameraMode();
             button.setMessage(cameraModeLabel());
-        }).dimensions(right, top, buttonWidth, 24).build());
+        }).dimensions(right, top, buttonWidth, 25).build());
 
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), button -> close())
-                .dimensions(center - 110, height - 58, 220, 24).build());
+                .dimensions(center - 110, height - 38, 220, 25).build());
     }
 
     private static Text overlayLabel() {
@@ -52,10 +52,10 @@ public final class OverlayConfigScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
-        context.fill(0, 0, width, 54, 0x66000000);
-        context.fill(0, 53, width, 55, 0xFF202020);
+        context.fill(0, 0, width, 52, 0x66000000);
+        context.fill(0, 52, width, 53, 0xFF202020);
+        context.fill(0, height - 48, width, height, 0x66000000);
+        context.fill(0, height - 49, width, height - 48, 0xFF202020);
         context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 20, 0xFFFFFF);
-        context.drawCenteredTextWithShadow(textRenderer,
-                Text.literal("Axon BodyCam Settings"), width / 2, 69, 0xAAAAAA);
     }
 }
