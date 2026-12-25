@@ -52,11 +52,11 @@ public final class OverlayConfigScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        super.render(context, mouseX, mouseY, delta);
         context.fill(0, 0, width, 52, 0x66000000);
         context.fill(0, 52, width, 53, 0xFF202020);
         context.fill(0, height - 48, width, height, 0x66000000);
         context.fill(0, height - 49, width, height - 48, 0xFF202020);
-        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 20, 0xFFFFFF);
+        super.render(context, mouseX, mouseY, delta);
+        context.drawCenteredTextWithShadow(textRenderer, Text.literal("Axon BodyCam Options"), width / 2, 20, 0xFFFFFF);
     }
 }
