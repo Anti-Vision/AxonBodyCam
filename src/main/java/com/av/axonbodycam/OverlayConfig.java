@@ -34,8 +34,9 @@ public final class OverlayConfig {
     public static void toggleOverlay() { setOverlayEnabled(!overlayEnabled); }
 
     public static String getCameraMode() { return cameraMode; }
+    public static boolean isBodycamMode() { return "Bodycam".equals(cameraMode); }
     public static void toggleCameraMode() {
-        cameraMode = "Head".equals(cameraMode) ? "Bodycam" : "Head";
+        cameraMode = isBodycamMode() ? "Head" : "Bodycam";
         save();
     }
 
