@@ -2,14 +2,12 @@ package com.av.axonbodycam;
 
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.option.KeybindsScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
-import org.lwjgl.glfw.GLFW;
 
 public final class OverlayConfigScreen extends Screen {
     private final Screen parent;
-    private boolean listeningForKey;
 
     public OverlayConfigScreen(Screen parent) {
         super(Text.literal("Axon BodyCam Options"));
@@ -27,9 +25,9 @@ public final class OverlayConfigScreen extends Screen {
             button.setMessage(overlayLabel());
         }).dimensions(center - buttonWidth / 2, top, buttonWidth, 20).build());
 
-        addDrawableChild(ButtonWidget.builder(keybindLabel(), button -> {
-            listeningForKey = true;
-            button.setMessage(Text.literal("Overlay Keybind: Press a key..."));
+        addDrawableChild(ButtonWidget.builder(Text.literal("Overlay Keybind: " +
+                AxonBodyCamClient.toggleOverlayKey.getBoundKeyLocalizedText().getString()), button -> {
+            if (client != null) client.setScreen(new KeybindsScreen(this, client.options));
         }).dimensions(center - buttonWidth / 2, top + 30, buttonWidth, 20).build());
 
         addDrawableChild(ButtonWidget.builder(Text.translatable("gui.done"), button -> close())
@@ -38,38 +36,6 @@ public final class OverlayConfigScreen extends Screen {
 
     private static Text overlayLabel() {
         return Text.literal("Toggle Overlay: " + (OverlayConfig.isOverlayEnabled() ? "Yes" : "No"));
-    }
-
-    private static Text keybindLabel() {
-        return Text.literal("Overlay Keybind: " + AxonBodyCamClient.toggleOverlayKey.getBoundKeyLocalizedText().getString());
-    }
-
-    @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (listeningForKey) {
-            if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
-                AxonBodyCamClient.toggleOverlayKey.setBoundKey(InputUtil.UNKNOWN_KEY);
-            } else {
-                AxonBodyCamClient.toggleOverlayKey.setBoundKey(InputUtil.fromKeyCode(keyCode, scanCode));
-            }
-            listeningForKey = false;
-            if (client != null) client.options.write();
-            clearAndInit();
-            return true;
-        }
-        return super.keyPressed(keyCode, scanCode, modifiers);
-    }
-
-    @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (listeningForKey) {
-            AxonBodyCamClient.toggleOverlayKey.setBoundKey(InputUtil.Type.MOUSE.createFromCode(button));
-            listeningForKey = false;
-            if (client != null) client.options.write();
-            clearAndInit();
-            return true;
-        }
-        return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override
