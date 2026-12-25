@@ -3,7 +3,8 @@
   "package": "com.av.axonbodycam.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
-    "CameraMixin"
+    "CameraMixin",
+    "BodycamArmsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
