@@ -3,11 +3,16 @@
   "id": "axonbodycam",
   "version": "${version}",
   "name": "Axon BodyCam",
-  "description": "A client-side bodycam overlay in the top right.\n\nWebsite: https://modrinth.com/mod/axonbodycam\nIssues: https://github.com/Anti-Vision/AxonBodyCam/issues",
+  "description": "A client-side bodycam overlay in the top right.",
   "authors": [
     "Anti-Vision",
     "L4ZZ1"
   ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/axonbodycam",
+    "issues": "https://github.com/Anti-Vision/AxonBodyCam/issues",
+    "sources": "https://github.com/Anti-Vision/AxonBodyCam"
+  },
   "license": "MIT",
   "icon": "assets/axonbodycam/icon.png",
   "environment": "client",
