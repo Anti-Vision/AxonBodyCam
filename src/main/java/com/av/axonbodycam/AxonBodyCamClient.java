@@ -20,6 +20,7 @@ import net.minecraft.text.Text;
 
 public final class AxonBodyCamClient implements ClientModInitializer {
     private static KeyBinding toggleOverlayKey;
+    private static KeyBinding toggleCameraModeKey;
     private static final Identifier LOGO = Identifier.of("axonbodycam", "textures/axonlogo.png");
     private static final Style FONT = Style.EMPTY.withFont(new StyleSpriteSource.Font(Identifier.of("axonbodycam", "axon")));
     private static final DateTimeFormatter CLOCK = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss xx", Locale.ROOT);
@@ -31,15 +32,17 @@ public final class AxonBodyCamClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         OverlayConfig.load();
+        KeyBinding.Category category = KeyBinding.Category.create(Identifier.of("axonbodycam", "main"));
         toggleOverlayKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.axonbodycam.toggle_overlay",
-                InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
-                KeyBinding.Category.create(Identifier.of("axonbodycam", "main"))
-        ));
+                "key.axonbodycam.toggle_overlay", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, category));
+        toggleCameraModeKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.axonbodycam.toggle_camera_mode", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, category));
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleOverlayKey.wasPressed()) OverlayConfig.toggleOverlay();
+            while (toggleCameraModeKey.wasPressed()) OverlayConfig.toggleCameraMode();
         });
+
         HudElementRegistry.addLast(Identifier.of("axonbodycam", "overlay"), (context, tickCounter) -> {
             MinecraftClient client = MinecraftClient.getInstance();
             if (client.player == null || client.options.hudHidden || !OverlayConfig.isOverlayEnabled()) return;
