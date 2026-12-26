@@ -42,9 +42,9 @@ public final class OverlayConfigScreen extends Screen {
     }
 
     private static Text keybindLabel() {
-        boolean unbound = AxonBodyCamClient.toggleOverlayKey.getBoundKey().equals(InputUtil.UNKNOWN_KEY);
-        String key = unbound ? "Not Bound"
-                : AxonBodyCamClient.toggleOverlayKey.getBoundKeyLocalizedText().getString();
+        String boundKey = AxonBodyCamClient.toggleOverlayKey.getBoundKeyLocalizedText().getString();
+        String unknownKey = InputUtil.UNKNOWN_KEY.getLocalizedText().getString();
+        String key = boundKey.equals(unknownKey) ? "Not Bound" : boundKey;
         return Text.literal("Toggle Overlay Keybind: " + key);
     }
 
