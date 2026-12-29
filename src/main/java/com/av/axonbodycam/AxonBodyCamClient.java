@@ -16,7 +16,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FontDescription;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
-import org.lwjgl.glfw.GLFW;
 
 public final class AxonBodyCamClient implements ClientModInitializer {
     public static KeyMapping toggleOverlayKey;
@@ -43,8 +42,8 @@ public final class AxonBodyCamClient implements ClientModInitializer {
         );
         toggleOverlayKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.axonbodycam.toggle_overlay",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_UNKNOWN,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.UNKNOWN.getValue(),
                 category
         ));
 
